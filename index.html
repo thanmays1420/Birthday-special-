@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    text-align:center;
+    background:linear-gradient(135deg,#ff758c,#ff7eb3);
+    color:white;
+}
+
+.container{
+    position:relative;
+    z-index:2;
+    margin-top:40px;
+}
+
+img{
+    width:250px;
+    height:250px;
+    object-fit:cover;
+    border-radius:50%;
+    border:5px solid white;
+    box-shadow:0 0 20px white;
+}
+
+h1{
+    font-size:45px;
+    animation:pulse 2s infinite;
+}
+
+@keyframes pulse{
+    0%{transform:scale(1);}
+    50%{transform:scale(1.08);}
+    100%{transform:scale(1);}
+}
+
+.heart{
+    position:absolute;
+    color:red;
+    font-size:25px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{
+        transform:translateY(100vh);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-100px);
+        opacity:0;
+    }
+}
+
+button{
+    padding:15px 30px;
+    font-size:18px;
+    border:none;
+    border-radius:20px;
+    cursor:pointer;
+}
+
+#secret{
+    display:none;
+    margin-top:20px;
+    font-size:24px;
+    padding:20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🎂 Happy Birthday 🎂</h1>
+
+<!-- Replace with her photo -->
+<img src="photo.jpg">
+
+<h2>To The Most Special Person ❤️</h2>
+
+<p>
+May your life be filled with happiness,
+success, smiles and beautiful memories.
+</p>
+
+<button onclick="openGift()">🎁 Open Your Gift</button>
+
+<div id="secret">
+💖 Surprise! 💖 <br><br>
+
+You make every day brighter and every moment special.
+I am grateful to have you in my life.
+
+Happy Birthday! 🌹❤️✨
+</div>
+
+</div>
+
+<!-- Optional music -->
+<audio autoplay loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+function openGift(){
+document.getElementById("secret").style.display="block";
+}
+
+function createHeart(){
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},8000);
+}
+
+setInterval(createHeart,300);
+</script>
+
+</body>
+  </html>
